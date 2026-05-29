@@ -18,7 +18,7 @@ func TestMergeZero(t *testing.T) {
 
 func TestMergeSingle(t *testing.T) {
 	intervals := []Interval[int]{
-		{Start: 0, End: 10},
+		{Begin: 0, End: 10},
 	}
 	actual := Merge[int](intervals)
 	assert.Equal(t, intervals, actual)
@@ -26,54 +26,54 @@ func TestMergeSingle(t *testing.T) {
 
 func TestMergeTwoNotIntersecting(t *testing.T) {
 	intervals := []Interval[int]{
-		{Start: 10, End: 10},
-		{Start: 0, End: 5},
+		{Begin: 10, End: 10},
+		{Begin: 0, End: 5},
 	}
 	actual := Merge[int](intervals)
 	assert.Equal(t, []Interval[int]{
-		{Start: 0, End: 5},
-		{Start: 10, End: 10},
+		{Begin: 0, End: 5},
+		{Begin: 10, End: 10},
 	}, actual)
 }
 
 func TestMergeTwoIntersecting(t *testing.T) {
 	intervals := []Interval[int]{
-		{Start: 0, End: 10},
-		{Start: -5, End: 5},
+		{Begin: 0, End: 10},
+		{Begin: -5, End: 5},
 	}
 	actual := Merge[int](intervals)
 	assert.Equal(t, []Interval[int]{
-		{Start: -5, End: 10},
+		{Begin: -5, End: 10},
 	}, actual)
 }
 
 func TestMergeTwoIncluding(t *testing.T) {
 	intervals := []Interval[int]{
-		{Start: 0, End: 10},
-		{Start: 2, End: 5},
+		{Begin: 0, End: 10},
+		{Begin: 2, End: 5},
 	}
 	actual := Merge[int](intervals)
 	assert.Equal(t, []Interval[int]{
-		{Start: 0, End: 10},
+		{Begin: 0, End: 10},
 	}, actual)
 }
 
 func TestMergeMultiple(t *testing.T) {
 	intervals := []Interval[int]{
-		{Start: 33, End: 35},
-		{Start: 10, End: 15},
-		{Start: 24, End: 25},
-		{Start: 20, End: 22},
-		{Start: 31, End: 32},
-		{Start: 25, End: 30},
-		{Start: 19, End: 26},
-		{Start: 0, End: 10},
+		{Begin: 33, End: 35},
+		{Begin: 10, End: 15},
+		{Begin: 24, End: 25},
+		{Begin: 20, End: 22},
+		{Begin: 31, End: 32},
+		{Begin: 25, End: 30},
+		{Begin: 19, End: 26},
+		{Begin: 0, End: 10},
 	}
 	actual := Merge[int](intervals)
 	assert.Equal(t, []Interval[int]{
-		{Start: 0, End: 15},
-		{Start: 19, End: 30},
-		{Start: 31, End: 32},
-		{Start: 33, End: 35},
+		{Begin: 0, End: 15},
+		{Begin: 19, End: 30},
+		{Begin: 31, End: 32},
+		{Begin: 33, End: 35},
 	}, actual)
 }

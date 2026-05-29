@@ -18,7 +18,7 @@ func TestEmptySet(t *testing.T) {
 
 func TestSingleSet(t *testing.T) {
 	s := NewSet([]Interval[int]{
-		{Start: 10, End: 20},
+		{Begin: 10, End: 20},
 	})
 	assert.False(t, s.Includes(9))
 	assert.True(t, s.Includes(10))
@@ -29,14 +29,14 @@ func TestSingleSet(t *testing.T) {
 
 func TestMultipleSet(t *testing.T) {
 	s := NewSet([]Interval[int]{
-		{Start: 33, End: 35},
-		{Start: 10, End: 15},
-		{Start: 24, End: 25},
-		{Start: 20, End: 22},
-		{Start: 31, End: 32},
-		{Start: 25, End: 30},
-		{Start: 19, End: 26},
-		{Start: 0, End: 10},
+		{Begin: 33, End: 35},
+		{Begin: 10, End: 15},
+		{Begin: 24, End: 25},
+		{Begin: 20, End: 22},
+		{Begin: 31, End: 32},
+		{Begin: 25, End: 30},
+		{Begin: 19, End: 26},
+		{Begin: 0, End: 10},
 	})
 	assert.False(t, s.Includes(-5))
 	assert.True(t, s.Includes(0))

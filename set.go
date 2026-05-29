@@ -19,7 +19,7 @@ func NewSet[T cmp.Ordered](intervals []Interval[T]) Set[T] {
 		}
 	}
 	return Set[T]{
-		minPoint:  intervals[0].Start,
+		minPoint:  intervals[0].Begin,
 		maxPoint:  intervals[len(intervals)-1].End,
 		intervals: intervals,
 	}
@@ -36,7 +36,7 @@ func (s Set[T]) Includes(point T) bool {
 		return true
 	}
 	_, found := slices.BinarySearchFunc(s.intervals, point, func(interval Interval[T], point T) int {
-		if point < interval.Start {
+		if point < interval.Begin {
 			return 1
 		}
 		if interval.End < point {
