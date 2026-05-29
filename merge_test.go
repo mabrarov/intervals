@@ -3,17 +3,17 @@ package intervals
 import (
 	"testing"
 
-	"github.com/stretchr/testify/require"
+	"github.com/stretchr/testify/assert"
 )
 
 func TestMergeNil(t *testing.T) {
 	actual := Merge[int](nil)
-	require.Nil(t, actual)
+	assert.Nil(t, actual)
 }
 
 func TestMergeZero(t *testing.T) {
 	actual := Merge[int]([]Interval[int]{})
-	require.Nil(t, actual)
+	assert.Nil(t, actual)
 }
 
 func TestMergeSingle(t *testing.T) {
@@ -21,7 +21,7 @@ func TestMergeSingle(t *testing.T) {
 		{Start: 0, End: 10},
 	}
 	actual := Merge[int](intervals)
-	require.Equal(t, intervals, actual)
+	assert.Equal(t, intervals, actual)
 }
 
 func TestMergeTwoNotIntersecting(t *testing.T) {
@@ -30,7 +30,7 @@ func TestMergeTwoNotIntersecting(t *testing.T) {
 		{Start: 0, End: 5},
 	}
 	actual := Merge[int](intervals)
-	require.Equal(t, []Interval[int]{
+	assert.Equal(t, []Interval[int]{
 		{Start: 0, End: 5},
 		{Start: 10, End: 10},
 	}, actual)
@@ -42,7 +42,7 @@ func TestMergeTwoIntersecting(t *testing.T) {
 		{Start: -5, End: 5},
 	}
 	actual := Merge[int](intervals)
-	require.Equal(t, []Interval[int]{
+	assert.Equal(t, []Interval[int]{
 		{Start: -5, End: 10},
 	}, actual)
 }
@@ -53,7 +53,7 @@ func TestMergeTwoIncluding(t *testing.T) {
 		{Start: 2, End: 5},
 	}
 	actual := Merge[int](intervals)
-	require.Equal(t, []Interval[int]{
+	assert.Equal(t, []Interval[int]{
 		{Start: 0, End: 10},
 	}, actual)
 }
@@ -70,7 +70,7 @@ func TestMergeMultiple(t *testing.T) {
 		{Start: 0, End: 10},
 	}
 	actual := Merge[int](intervals)
-	require.Equal(t, []Interval[int]{
+	assert.Equal(t, []Interval[int]{
 		{Start: 0, End: 15},
 		{Start: 19, End: 30},
 		{Start: 31, End: 32},
